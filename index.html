@@ -1,6 +1,48 @@
 <meta charset="UTF-8">
-<title>Mecaly</title>
-<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Mecaly — Tu taller, en tu bolsillo</title>
+<meta name="description" content="Mecaly es la app para talleres de automóviles. Diagnósticos, órdenes de trabajo, inventario, agenda y reportes — todo desde el celular. Próximamente en iOS y Android.">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#1E3A5F">
+<link rel="canonical" href="https://mecaly.app/">
+
+<!-- Open Graph -->
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://mecaly.app/">
+<meta property="og:title" content="Mecaly — Tu taller, en tu bolsillo">
+<meta property="og:description" content="La app para talleres de automóviles. Diagnósticos, órdenes, inventario y reportes desde el celular.">
+<meta property="og:image" content="https://mecaly.app/og-image.png">
+<meta property="og:locale" content="es_CO">
+<meta property="og:site_name" content="Mecaly">
+
+<!-- Twitter Card -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Mecaly — Tu taller, en tu bolsillo">
+<meta name="twitter:description" content="La app para talleres de automóviles. Diagnósticos, órdenes, inventario y reportes desde el celular.">
+<meta name="twitter:image" content="https://mecaly.app/og-image.png">
+
+<!-- Schema.org -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Mecaly",
+  "description": "App para talleres de automóviles — diagnósticos, órdenes de trabajo, inventario, agenda y reportes desde el celular.",
+  "applicationCategory": "BusinessApplication",
+  "operatingSystem": "iOS, Android",
+  "url": "https://mecaly.app",
+  "inLanguage": "es",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "author": {
+    "@type": "Organization",
+    "name": "Menthor Labs"
+  }
+}
+</script>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Bricolage+Grotesque:wght@700;800;900&display=swap">
 
 <style>
@@ -106,8 +148,58 @@ nav {
   white-space: nowrap;
 }
 .nav-cta:hover { background: var(--orange-lt); }
+/* hamburger */
+.nav-hamburger {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  cursor: pointer;
+  padding: 4px;
+  background: none;
+  border: none;
+}
+.nav-hamburger span {
+  display: block;
+  width: 24px;
+  height: 2px;
+  background: #fff;
+  border-radius: 2px;
+  transition: all 0.25s;
+}
+.nav-mobile-menu {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: var(--blue);
+  z-index: 999;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 32px;
+}
+.nav-mobile-menu.open { display: flex; }
+.nav-mobile-menu a {
+  color: #fff;
+  text-decoration: none;
+  font-size: 1.5rem;
+  font-weight: 700;
+  font-family: 'Bricolage Grotesque', sans-serif;
+}
+.nav-mobile-close {
+  position: absolute;
+  top: 20px;
+  right: 24px;
+  background: none;
+  border: none;
+  color: #fff;
+  font-size: 2rem;
+  cursor: pointer;
+  line-height: 1;
+}
 @media (max-width: 600px) {
   .nav-links { display: none; }
+  .nav-cta { display: none; }
+  .nav-hamburger { display: flex; }
 }
 
 /* ── HERO ── */
@@ -140,8 +232,12 @@ nav {
   align-items: flex-end;
 }
 @media (max-width: 860px) {
-  .hero-inner { grid-template-columns: 1fr; }
-  .hero-phones { display: flex; justify-content: center; }
+  .hero-inner { grid-template-columns: 1fr; gap: 32px; }
+  .hero-phones { display: flex; justify-content: center; height: 320px; }
+  .hero-text { text-align: center; }
+  .hero-eyebrow { margin: 0 auto 16px; }
+  .hero-stores { justify-content: center; }
+  .hero-actions { justify-content: center; }
 }
 .hero-eyebrow {
   display: inline-flex;
@@ -950,8 +1046,22 @@ footer {
       <li><a href="/privacy">Privacidad</a></li>
     </ul>
     <a href="https://apps.apple.com/app/mecaly" class="nav-cta" target="_blank">Descargar gratis</a>
+    <button class="nav-hamburger" onclick="document.getElementById('mobile-menu').classList.add('open')" aria-label="Menú">
+      <span></span><span></span><span></span>
+    </button>
   </div>
 </nav>
+
+<!-- MOBILE MENU -->
+<div class="nav-mobile-menu" id="mobile-menu">
+  <button class="nav-mobile-close" onclick="document.getElementById('mobile-menu').classList.remove('open')">&times;</button>
+  <a href="#features" onclick="document.getElementById('mobile-menu').classList.remove('open')">Funciones</a>
+  <a href="#testimonios" onclick="document.getElementById('mobile-menu').classList.remove('open')">Reseñas</a>
+  <a href="/beta" style="color:var(--orange)">Beta Android</a>
+  <a href="/support" onclick="document.getElementById('mobile-menu').classList.remove('open')">Soporte</a>
+  <a href="/privacy" onclick="document.getElementById('mobile-menu').classList.remove('open')">Privacidad</a>
+  <a href="/terms" onclick="document.getElementById('mobile-menu').classList.remove('open')">Términos</a>
+</div>
 
 <!-- HERO -->
 <section class="hero">
