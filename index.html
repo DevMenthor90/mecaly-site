@@ -1,7 +1,26 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>Mecaly</title>
+<title>Mecaly — App para gestionar tu taller mecánico</title>
+<meta name="description" content="Mecaly es la app para gestionar tu taller mecánico desde el celular. Diagnósticos, órdenes de trabajo, cotizaciones en PDF, inventario, clientes y reportes. Disponible en iOS y Android.">
+<meta name="keywords" content="app taller mecánico, gestión taller automotriz, órdenes de trabajo mecánica, cotizaciones taller, inventario repuestos, diagnóstico automotriz, app mecánicos, software taller, administración taller">
+<link rel="canonical" href="https://mecaly.app/">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
+<link rel="apple-touch-icon" href="/icon-192.png">
 <meta name="claude:viewport-fit-sides" content="cover">
+<!-- Open Graph -->
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://mecaly.app/">
+<meta property="og:title" content="Mecaly — App para gestionar tu taller mecánico">
+<meta property="og:description" content="Digitaliza tu taller en minutos. Diagnósticos, órdenes de trabajo, cotizaciones en PDF, inventario y reportes desde tu celular.">
+<meta property="og:image" content="https://mecaly.app/og-image.png">
+<meta property="og:site_name" content="Mecaly">
+<meta property="og:locale" content="es_LA">
+<!-- Twitter Card -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Mecaly — App para gestionar tu taller mecánico">
+<meta name="twitter:description" content="Digitaliza tu taller en minutos. Diagnósticos, órdenes, cotizaciones, inventario y reportes desde tu celular.">
+<meta name="twitter:image" content="https://mecaly.app/og-image.png">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,400&family=Bricolage+Grotesque:wght@400;500;600;700;800&display=swap">
 
 <style>
@@ -127,6 +146,33 @@ nav {
   gap: 6px;
 }
 .nav-cta:hover { background: var(--orange-lt); transform: translateY(-1px); }
+.nav-page-links {
+  display: flex; align-items: center; gap: 20px;
+}
+.nav-page-links a {
+  color: rgba(255,255,255,0.7); font-size: 0.85rem; text-decoration: none;
+  font-weight: 500; transition: color 0.2s;
+}
+.nav-page-links a:hover { color: #fff; }
+.nav-beta-link { font-weight: 700 !important; }
+.nav-beta-link span {
+  color: #4ade80; font-weight: 800;
+  text-shadow: 0 0 8px rgba(74,222,128,0.4);
+}
+.nav-hamburger {
+  display: none; background: none; border: none; color: #fff;
+  font-size: 1.5rem; cursor: pointer; padding: 4px;
+}
+@media (max-width: 700px) {
+  .nav-page-links { display: none; }
+  .nav-page-links.open {
+    display: flex; flex-direction: column; position: absolute;
+    top: 100%; left: 0; right: 0; background: rgba(30,58,95,0.98);
+    padding: 16px 24px; gap: 14px; border-bottom: 1px solid rgba(255,255,255,0.1);
+  }
+  .nav-hamburger { display: block; }
+  .nav-inner { flex-wrap: wrap; }
+}
 
 /* HERO */
 .hero {
@@ -650,7 +696,9 @@ nav {
   transition: all 0.2s;
 }
 .app-badge:hover { background: rgba(255,255,255,0.2); transform: translateY(-2px); }
+.app-badge.coming-soon { opacity: 0.85; pointer-events: none; }
 .app-badge-icon { font-size: 1.4rem; }
+.app-badge-status { font-size: 0.6rem; opacity: 0.7; font-weight: 400; margin-top: 2px; }
 
 /* FOOTER */
 footer {
@@ -946,11 +994,15 @@ footer {
       <img id="nav-icon" src="" alt="Mecaly">
       <span class="nav-logo-text">Mecaly</span>
     </a>
+    <button class="nav-hamburger" onclick="document.querySelector('.nav-page-links').classList.toggle('open')" aria-label="Menu">☰</button>
+    <div class="nav-page-links">
+      <a href="/beta" class="nav-beta-link" data-es="Beta <span>Abierta</span> Android" data-en="<span>Open</span> Beta Android">Beta <span>Abierta</span> Android</a>
+      <a href="/support" data-es="Soporte" data-en="Support">Soporte</a>
+      <a href="/privacy" data-es="Privacidad" data-en="Privacy">Privacidad</a>
+      <a href="/terms" data-es="Términos" data-en="Terms">Términos</a>
+    </div>
     <div class="nav-links">
       <button class="lang-btn" onclick="toggleLang()" id="lang-toggle">EN</button>
-      <a href="https://apps.apple.com/app/mecaly" class="nav-cta" target="_blank">
-        <span data-es="Descargar gratis" data-en="Download free">Descargar gratis</span>
-      </a>
     </div>
   </div>
 </nav>
@@ -967,28 +1019,14 @@ footer {
     Mecaly digitaliza tu taller en minutos. Órdenes de trabajo, clientes, inventario y reportes — todo en tu iPhone.
   </p>
   <div class="hero-actions">
-    <a href="https://apps.apple.com/app/mecaly" class="btn-primary" target="_blank">
-      <span>🍎</span>
-      <span data-es="Descargar en App Store" data-en="Download on App Store">Descargar en App Store</span>
+    <a href="/beta" class="btn-primary">
+      <span>🤖</span>
+      <span data-es="Únete a la Beta Android" data-en="Join the Android Beta">Únete a la Beta Android</span>
     </a>
     <a href="#pricing" class="btn-secondary">
       <span data-es="Ver planes" data-en="See plans">Ver planes</span>
       <span>↓</span>
     </a>
-  </div>
-  <div class="hero-stats">
-    <div class="hero-stat">
-      <strong>+500</strong>
-      <span data-es="talleres activos" data-en="active shops">talleres activos</span>
-    </div>
-    <div class="hero-stat">
-      <strong>4.9★</strong>
-      <span>App Store</span>
-    </div>
-    <div class="hero-stat">
-      <strong>Gratis</strong>
-      <span data-es="para empezar" data-en="to start">para empezar</span>
-    </div>
   </div>
 </section>
 
@@ -1067,7 +1105,22 @@ footer {
       <div class="feature-card">
         <div class="feature-icon">🧾</div>
         <h3 data-es="Control de facturación" data-en="Billing control">Control de facturación</h3>
-        <p data-es="Lleva un registro claro de lo que se cobra en cada orden: servicios, repuestos y mano de obra. Sin papeles perdidos, sin cobros olvidados — el taller sabe exactamente cuánto factura." data-en="Keep a clear record of what is charged on each order: services, parts, and labor. No lost papers, no forgotten charges — the shop knows exactly how much it bills.">Lleva un registro claro de lo que se cobra en cada orden: servicios, repuestos y mano de obra. Sin papeles perdidos, sin cobros olvidados — el taller sabe exactamente cuánto factura.</p>
+        <p data-es="Lleva un registro claro de lo que se cobra en cada orden: servicios, repuestos y mano de obra. Sin papeles perdidos, sin cobros olvidados." data-en="Keep a clear record of what is charged on each order: services, parts, and labor. No lost papers, no forgotten charges.">Lleva un registro claro de lo que se cobra en cada orden: servicios, repuestos y mano de obra. Sin papeles perdidos, sin cobros olvidados.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">💬</div>
+        <h3 data-es="Comunicación por WhatsApp" data-en="WhatsApp communication">Comunicación por WhatsApp</h3>
+        <p data-es="Envía cotizaciones, seguimientos y PDFs del vehículo directo al WhatsApp de tu cliente en segundos. Sin salir de la app." data-en="Send quotes, follow-ups and vehicle PDFs directly to your client's WhatsApp in seconds. Without leaving the app.">Envía cotizaciones, seguimientos y PDFs del vehículo directo al WhatsApp de tu cliente en segundos. Sin salir de la app.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">🩺</div>
+        <h3 data-es="Registro de diagnósticos" data-en="Diagnostics registry">Registro de diagnósticos</h3>
+        <p data-es="Registra cada diagnóstico con fotos, notas y el diagrama visual del vehículo. Todo queda guardado en el historial del carro." data-en="Record each diagnostic with photos, notes and the vehicle's visual diagram. Everything is saved in the car's history.">Registra cada diagnóstico con fotos, notas y el diagrama visual del vehículo. Todo queda guardado en el historial del carro.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">💰</div>
+        <h3 data-es="Gastos del taller" data-en="Shop expenses">Gastos del taller</h3>
+        <p data-es="Registra los gastos mensuales del taller por categoría: alquiler, herramientas, servicios. Conoce tu utilidad real." data-en="Track monthly shop expenses by category: rent, tools, utilities. Know your real profit.">Registra los gastos mensuales del taller por categoría: alquiler, herramientas, servicios. Conoce tu utilidad real.</p>
       </div>
     </div>
   </div>
@@ -1311,28 +1364,36 @@ footer {
         <div class="plan-price">$0<sub data-es="/mes" data-en="/mo">/mes</sub></div>
         <div class="plan-desc" data-es="Perfecto para empezar" data-en="Perfect to get started">Perfecto para empezar</div>
         <ul class="plan-features">
-          <li data-es="10 registros por mes" data-en="10 records per month">10 registros por mes</li>
+          <li data-es="10 registros por mes (diagnósticos + órdenes)" data-en="10 records per month (diagnostics + orders)">10 registros por mes (diagnósticos + órdenes)</li>
           <li data-es="Clientes y vehículos ilimitados" data-en="Unlimited clients and vehicles">Clientes y vehículos ilimitados</li>
-          <li data-es="Historial de órdenes" data-en="Order history">Historial de órdenes</li>
-          <li data-es="Diagnóstico visual interactivo" data-en="Interactive visual diagnosis">Diagnóstico visual interactivo</li>
+          <li data-es="Historial de órdenes y diagnósticos" data-en="Order and diagnostics history">Historial de órdenes y diagnósticos</li>
+          <li data-es="Diagnóstico visual interactivo (limitado)" data-en="Interactive visual diagnosis (limited)">Diagnóstico visual interactivo (limitado)</li>
+          <li data-es="Registro de clientes con teléfono" data-en="Client registry with phone">Registro de clientes con teléfono</li>
+          <li data-es="Fotos del vehículo" data-en="Vehicle photos">Fotos del vehículo</li>
+          <li data-es="Agenda básica de citas" data-en="Basic appointment calendar">Agenda básica de citas</li>
+          <li data-es="Comunicación por WhatsApp" data-en="WhatsApp communication">Comunicación por WhatsApp</li>
         </ul>
-        <a href="https://apps.apple.com/app/mecaly" class="plan-btn plan-btn-free" target="_blank" data-es="Empezar gratis" data-en="Start for free">Empezar gratis</a>
+        <a href="/beta" class="plan-btn plan-btn-free" data-es="Empezar gratis" data-en="Start for free">Empezar gratis</a>
       </div>
       <div class="plan featured">
         <div class="plan-badge" data-es="MÁS POPULAR" data-en="MOST POPULAR">MÁS POPULAR</div>
         <div class="plan-name" data-es="Mecaly Pro" data-en="Mecaly Pro">Mecaly Pro</div>
-        <div class="plan-price" data-es="Ver precio" data-en="See price" style="font-size:1.4rem;padding-top:8px;">Ver precio en App Store</div>
+        <div class="plan-price" style="font-size:1.3rem;padding-top:8px;" data-es="Ver precio en App Store" data-en="See price on App Store">Ver precio en App Store</div>
         <div class="plan-desc" data-es="Para talleres que quieren crecer" data-en="For shops that want to grow">Para talleres que quieren crecer</div>
         <ul class="plan-features">
-          <li data-es="Registros ilimitados" data-en="Unlimited records">Registros ilimitados</li>
-          <li data-es="Diagnóstico visual interactivo avanzado" data-en="Advanced interactive visual diagnosis">Diagnóstico visual interactivo avanzado</li>
-          <li data-es="Inventario completo con proveedores" data-en="Full inventory with suppliers">Inventario completo con proveedores</li>
-          <li data-es="Cotizaciones y PDFs" data-en="Quotations and PDFs">Cotizaciones y PDFs</li>
-          <li data-es="Reportes del taller" data-en="Shop reports">Reportes del taller</li>
-          <li data-es="Agenda y recordatorios" data-en="Calendar and reminders">Agenda y recordatorios</li>
+          <li data-es="✅ Todo lo del plan Gratis" data-en="✅ Everything in the Free plan">✅ Todo lo del plan Gratis</li>
+          <li data-es="Registros ilimitados de diagnósticos y órdenes" data-en="Unlimited diagnostics and order records">Registros ilimitados de diagnósticos y órdenes</li>
+          <li data-es="Diagrama interactivo ilimitado" data-en="Unlimited interactive diagram">Diagrama interactivo ilimitado</li>
+          <li data-es="Cotizaciones profesionales en PDF" data-en="Professional PDF quotations">Cotizaciones profesionales en PDF</li>
+          <li data-es="Envío de PDFs y seguimientos por WhatsApp" data-en="Send PDFs and follow-ups via WhatsApp">Envío de PDFs y seguimientos por WhatsApp</li>
+          <li data-es="Inventario completo con proveedores y stock" data-en="Full inventory with suppliers and stock">Inventario completo con proveedores y stock</li>
+          <li data-es="Historial completo por placa" data-en="Complete history by plate">Historial completo por placa</li>
+          <li data-es="Reportes de ingresos y gastos del taller" data-en="Shop revenue and expense reports">Reportes de ingresos y gastos del taller</li>
+          <li data-es="Agenda y recordatorios avanzados" data-en="Advanced calendar and reminders">Agenda y recordatorios avanzados</li>
           <li data-es="Sin anuncios" data-en="No ads">Sin anuncios</li>
+          <li data-es="Soporte prioritario" data-en="Priority support">Soporte prioritario</li>
         </ul>
-        <a href="https://apps.apple.com/app/mecaly" class="plan-btn plan-btn-pro" target="_blank" data-es="Ir a Pro" data-en="Go Pro">Ir a Pro</a>
+        <a href="/beta" class="plan-btn plan-btn-pro" data-es="Ir a Pro" data-en="Go Pro">Ir a Pro</a>
       </div>
     </div>
 
@@ -1343,30 +1404,38 @@ footer {
         <div class="plan-price">$0<sub data-es="/año" data-en="/yr">/año</sub></div>
         <div class="plan-desc" data-es="Perfecto para empezar" data-en="Perfect to get started">Perfecto para empezar</div>
         <ul class="plan-features">
-          <li data-es="10 registros por mes" data-en="10 records per month">10 registros por mes</li>
+          <li data-es="10 registros por mes (diagnósticos + órdenes)" data-en="10 records per month (diagnostics + orders)">10 registros por mes (diagnósticos + órdenes)</li>
           <li data-es="Clientes y vehículos ilimitados" data-en="Unlimited clients and vehicles">Clientes y vehículos ilimitados</li>
-          <li data-es="Historial de órdenes" data-en="Order history">Historial de órdenes</li>
-          <li data-es="Diagnóstico visual interactivo" data-en="Interactive visual diagnosis">Diagnóstico visual interactivo</li>
+          <li data-es="Historial de órdenes y diagnósticos" data-en="Order and diagnostics history">Historial de órdenes y diagnósticos</li>
+          <li data-es="Diagnóstico visual interactivo (limitado)" data-en="Interactive visual diagnosis (limited)">Diagnóstico visual interactivo (limitado)</li>
+          <li data-es="Registro de clientes con teléfono" data-en="Client registry with phone">Registro de clientes con teléfono</li>
+          <li data-es="Fotos del vehículo" data-en="Vehicle photos">Fotos del vehículo</li>
+          <li data-es="Agenda básica de citas" data-en="Basic appointment calendar">Agenda básica de citas</li>
+          <li data-es="Comunicación por WhatsApp" data-en="WhatsApp communication">Comunicación por WhatsApp</li>
         </ul>
-        <a href="https://apps.apple.com/app/mecaly" class="plan-btn plan-btn-free" target="_blank" data-es="Empezar gratis" data-en="Start for free">Empezar gratis</a>
+        <a href="/beta" class="plan-btn plan-btn-free" data-es="Empezar gratis" data-en="Start for free">Empezar gratis</a>
       </div>
       <div class="plan featured">
         <div class="plan-badge" data-es="AHORRA 17%" data-en="SAVE 17%">AHORRA 17%</div>
         <div class="plan-name" data-es="Mecaly Pro Anual" data-en="Mecaly Pro Annual">Mecaly Pro Anual</div>
-        <div class="plan-price" style="font-size:1.4rem;padding-top:8px;" data-es="Ver precio" data-en="See price">Ver precio en App Store</div>
+        <div class="plan-price" style="font-size:1.3rem;padding-top:8px;" data-es="Ver precio en App Store" data-en="See price on App Store">Ver precio en App Store</div>
         <div class="plan-desc" style="color:rgba(255,255,255,0.65);">
           <span data-es="Ahorra vs mensual" data-en="Save vs monthly">Ahorra vs mensual</span>
         </div>
         <ul class="plan-features">
-          <li data-es="Todo lo del plan Pro mensual" data-en="Everything in monthly Pro">Todo lo del plan Pro mensual</li>
-          <li data-es="Diagnóstico visual interactivo avanzado" data-en="Advanced interactive visual diagnosis">Diagnóstico visual interactivo avanzado</li>
-          <li data-es="Inventario completo con proveedores" data-en="Full inventory with suppliers">Inventario completo con proveedores</li>
-          <li data-es="Cotizaciones y PDFs" data-en="Quotations and PDFs">Cotizaciones y PDFs</li>
-          <li data-es="Reportes del taller" data-en="Shop reports">Reportes del taller</li>
-          <li data-es="Agenda y recordatorios" data-en="Calendar and reminders">Agenda y recordatorios</li>
-          <li data-es="Sin anuncios + soporte prioritario" data-en="No ads + priority support">Sin anuncios + soporte prioritario</li>
+          <li data-es="✅ Todo lo del plan Gratis" data-en="✅ Everything in the Free plan">✅ Todo lo del plan Gratis</li>
+          <li data-es="Registros ilimitados de diagnósticos y órdenes" data-en="Unlimited diagnostics and order records">Registros ilimitados de diagnósticos y órdenes</li>
+          <li data-es="Diagrama interactivo ilimitado" data-en="Unlimited interactive diagram">Diagrama interactivo ilimitado</li>
+          <li data-es="Cotizaciones profesionales en PDF" data-en="Professional PDF quotations">Cotizaciones profesionales en PDF</li>
+          <li data-es="Envío de PDFs y seguimientos por WhatsApp" data-en="Send PDFs and follow-ups via WhatsApp">Envío de PDFs y seguimientos por WhatsApp</li>
+          <li data-es="Inventario completo con proveedores y stock" data-en="Full inventory with suppliers and stock">Inventario completo con proveedores y stock</li>
+          <li data-es="Historial completo por placa" data-en="Complete history by plate">Historial completo por placa</li>
+          <li data-es="Reportes de ingresos y gastos del taller" data-en="Shop revenue and expense reports">Reportes de ingresos y gastos del taller</li>
+          <li data-es="Agenda y recordatorios avanzados" data-en="Advanced calendar and reminders">Agenda y recordatorios avanzados</li>
+          <li data-es="Sin anuncios" data-en="No ads">Sin anuncios</li>
+          <li data-es="Soporte prioritario" data-en="Priority support">Soporte prioritario</li>
         </ul>
-        <a href="https://apps.apple.com/app/mecaly" class="plan-btn plan-btn-pro" target="_blank" data-es="Ir a Pro Anual" data-en="Go Pro Annual">Ir a Pro Anual</a>
+        <a href="/beta" class="plan-btn plan-btn-pro" data-es="Ir a Pro Anual" data-en="Go Pro Annual">Ir a Pro Anual</a>
       </div>
     </div>
   </div>
@@ -1376,13 +1445,22 @@ footer {
   <h2 data-es="Tu taller merece tecnología de punta" data-en="Your shop deserves top technology">Tu taller merece<br>tecnología de punta</h2>
   <p data-es="Únete a cientos de mecánicos que ya digitalizaron su negocio con Mecaly." data-en="Join hundreds of mechanics who have already digitized their business with Mecaly.">Únete a cientos de mecánicos que ya digitalizaron su negocio con Mecaly.</p>
   <div class="app-badges">
-    <a href="https://apps.apple.com/app/mecaly" class="app-badge" target="_blank">
+    <div class="app-badge coming-soon">
       <span class="app-badge-icon">🍎</span>
       <div>
-        <div style="font-size:0.7rem;opacity:0.7;" data-es="Disponible en" data-en="Available on">Disponible en</div>
+        <div style="font-size:0.7rem;opacity:0.7;" data-es="Próximamente en" data-en="Coming soon to">Próximamente en</div>
         <div>App Store</div>
+        <div class="app-badge-status" data-es="En fase de aprobación" data-en="Under review">En fase de aprobación</div>
       </div>
-    </a>
+    </div>
+    <div class="app-badge coming-soon">
+      <span class="app-badge-icon">▶️</span>
+      <div>
+        <div style="font-size:0.7rem;opacity:0.7;" data-es="Próximamente en" data-en="Coming soon to">Próximamente en</div>
+        <div>Google Play</div>
+        <div class="app-badge-status" data-es="En fase de pruebas" data-en="In testing phase">En fase de pruebas</div>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -1400,6 +1478,37 @@ footer {
     <div class="footer-copy">© 2024 Menthor Labs</div>
   </div>
 </footer>
+
+<!-- Structured Data -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Mecaly",
+  "applicationCategory": "BusinessApplication",
+  "operatingSystem": "iOS, Android",
+  "description": "App para gestionar tu taller mecánico desde el celular. Diagnósticos, órdenes de trabajo, cotizaciones en PDF, inventario, clientes y reportes.",
+  "url": "https://mecaly.app",
+  "offers": [
+    {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD",
+      "name": "Plan Gratis"
+    },
+    {
+      "@type": "Offer",
+      "name": "Mecaly Pro",
+      "billingDuration": "P1M"
+    }
+  ],
+  "author": {
+    "@type": "Organization",
+    "name": "Menthor Labs",
+    "url": "https://mecaly.app"
+  }
+}
+</script>
 
 <script>
 // Inject icon
@@ -1420,7 +1529,7 @@ function toggleLang() {
     if (text) {
       if (el.tagName === 'INPUT' || el.tagName === 'TEXTAREA') {
         el.placeholder = text;
-      } else if (el.tagName === 'H2' && text.includes('<em>')) {
+      } else if (text.includes('<')) {
         el.innerHTML = text;
       } else {
         el.textContent = text;
