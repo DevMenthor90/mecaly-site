@@ -1,7 +1,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>Mecaly — Tu taller, en tu bolsillo</title>
-<meta name="description" content="Mecaly es la app para talleres de automóviles. Diagnósticos, órdenes de trabajo, inventario, agenda y reportes — todo desde el celular. Próximamente en iOS y Android.">
+<meta name="description" content="Mecaly es la app para talleres de automóviles. Diagnósticos, órdenes de trabajo, inventario, agenda y reportes — todo desde el celular. Disponible en App Store, próximamente en Google Play.">
 <meta name="robots" content="index, follow">
 <meta name="theme-color" content="#1E3A5F">
 <link rel="canonical" href="https://mecaly.app/">
@@ -902,6 +902,14 @@ section {
   display: inline-flex;
 }
 
+a.store-badge, a.cta-store-badge { text-decoration: none; cursor: pointer; }
+a.store-badge { background: #fff; color: var(--blue); border-color: #fff; }
+a.store-badge .store-name, a.store-badge .store-label { color: var(--blue); }
+a.store-badge svg { opacity: 1; }
+a.cta-store-badge { background: #fff; border-color: #fff; color: var(--blue); }
+a.cta-store-badge .cta-store-name, a.cta-store-badge .cta-store-label { color: var(--blue); }
+a.cta-store-badge:hover, a.store-badge:hover { background: #f1f4f8; }
+
 /* ── CTA FINAL con modelo ── */
 .cta-final {
   overflow: hidden;
@@ -1045,7 +1053,7 @@ footer {
       <li><a href="/support">Soporte</a></li>
       <li><a href="/privacy">Privacidad</a></li>
     </ul>
-    <a href="https://apps.apple.com/app/mecaly" class="nav-cta" target="_blank">Descargar gratis</a>
+    <a href="https://apps.apple.com/app/mecaly/id6822114212" class="nav-cta" target="_blank">Descargar gratis</a>
     <button class="nav-hamburger" onclick="document.getElementById('mobile-menu').classList.add('open')" aria-label="Menú">
       <span></span><span></span><span></span>
     </button>
@@ -1067,17 +1075,17 @@ footer {
 <section class="hero">
   <div class="hero-inner">
     <div class="hero-text">
-      <div class="hero-eyebrow">🚀 Próximamente en <span>iOS &amp; Android</span></div>
+      <div class="hero-eyebrow">📱 Disponible en <span>App Store</span></div>
       <h1>Tu taller,<br>en tu <em>bolsillo.</em></h1>
       <p class="hero-sub">Diagnósticos, órdenes, clientes e inventario — todo desde el celular. Sin papel, sin hojas de Excel, sin complicaciones.</p>
       <div class="hero-stores">
-        <div class="store-badge store-apple">
+        <a href="https://apps.apple.com/app/mecaly/id6822114212" class="store-badge store-apple" target="_blank" rel="noopener">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/></svg>
           <div>
-            <span class="store-label">Próximamente en</span>
+            <span class="store-label">Descárgala en</span>
             <span class="store-name">App Store</span>
           </div>
-        </div>
+        </a>
         <div class="store-badge store-android">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M17.523 15.341a.5.5 0 1 1 1 0 .5.5 0 0 1-1 0m-11.046 0a.5.5 0 1 1 1 0 .5.5 0 0 1-1 0M17.65 5.698l1.49-2.58a.31.31 0 0 0-.538-.31l-1.51 2.616A9.33 9.33 0 0 0 12 4.5c-1.698 0-3.294.455-4.666 1.252L5.822 3.136a.31.31 0 0 0-.538.31l1.49 2.58C4.375 7.37 2.78 9.978 2.78 13h18.44c0-3.022-1.595-5.63-3.57-7.302"/></svg>
           <div>
@@ -1348,7 +1356,7 @@ footer {
           <li><span class="check">✓</span> Agenda y recordatorios</li>
           <li><span class="check">✓</span> Inventario básico</li>
         </ul>
-        <a href="https://apps.apple.com/app/mecaly" class="plan-btn plan-btn-free" target="_blank">Empezar gratis</a>
+        <a href="https://apps.apple.com/app/mecaly/id6822114212" class="plan-btn plan-btn-free" target="_blank">Empezar gratis</a>
       </div>
       <div class="plan-card featured">
         <div>
@@ -1364,7 +1372,7 @@ footer {
           <li><span class="check">✓</span> Sin anuncios</li>
           <li><span class="check">✓</span> Exportar a Excel</li>
         </ul>
-        <a href="https://apps.apple.com/app/mecaly" class="plan-btn plan-btn-pro" target="_blank">Ir a Pro →</a>
+        <a href="https://apps.apple.com/app/mecaly/id6822114212" class="plan-btn plan-btn-pro" target="_blank">Ir a Pro →</a>
       </div>
     </div>
   </div>
@@ -1377,13 +1385,13 @@ footer {
       <h2>El taller más organizado<br>de tu ciudad.</h2>
       <p>Únete a los talleres que ya manejan su negocio desde el celular.</p>
       <div class="cta-store-badges">
-        <div class="cta-store-badge">
+        <a href="https://apps.apple.com/app/mecaly/id6822114212" class="cta-store-badge" target="_blank" rel="noopener">
           <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/></svg>
           <div>
-            <span class="cta-store-label">Próximamente en</span>
+            <span class="cta-store-label">Descárgala en</span>
             <span class="cta-store-name">App Store</span>
           </div>
-        </div>
+        </a>
         <div class="cta-store-badge">
           <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M17.523 15.341a.5.5 0 1 1 1 0 .5.5 0 0 1-1 0m-11.046 0a.5.5 0 1 1 1 0 .5.5 0 0 1-1 0M17.65 5.698l1.49-2.58a.31.31 0 0 0-.538-.31l-1.51 2.616A9.33 9.33 0 0 0 12 4.5c-1.698 0-3.294.455-4.666 1.252L5.822 3.136a.31.31 0 0 0-.538.31l1.49 2.58C4.375 7.37 2.78 9.978 2.78 13h18.44c0-3.022-1.595-5.63-3.57-7.302"/></svg>
           <div>
